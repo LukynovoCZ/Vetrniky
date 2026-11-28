@@ -54,3 +54,8 @@ Přidány testy přechodu kompasu přes sever, českých světových stran, shod
 Přidané testy bílé barvy VTE napříč statusy, identity metrické geometrie s texturou, Mercatorových UV a severní orientace podkladu, kopírování mapového canvasu a uvolnění offscreen mapy při chybě, limitu i zrušení. Kredity zachované, žádné veřejné nasazení. Skutečné WebGL vykreslení mapové textury zatím není vizuálně ověřené.
 
 - Výsledná sada po bílé barvě a mapovém podkladu: 56 testů; včetně celé větve panoramatu s mapovou texturou, nikoli jen pomocného UV výpočtu.
+
+
+### Čitelnější porovnání krajiny (15. 11. 2026)
+
+Přidáno Dnes / S novými VTE / Vedle sebe na stejném stanovišti, bez změny rozměrů a výšek. Zesílen směrový podíl osvětlení skutečného reliéfu; žádné násobení výšek. npm test: 57/57. npm run build: úspěch, katalog nadále vyloučen. Nový test ověřuje ovládání porovnání a zachování stanoviště/záběru. Vizuální WebGL kontrola nebyla dostupná; prostorové budovy a vegetace nejsou tímto doplněny.

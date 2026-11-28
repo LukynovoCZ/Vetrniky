@@ -64,3 +64,8 @@ Panorama nově pokládá náš existující mapový styl OpenFreeMap / OpenStree
 MapLibre připraví jeden severně orientovaný mapový obraz 2048 × 2048 px (1024 px na úzkém displeji) jen pro vybraný výřez; canvas se zkopíruje a dočasná mapová instance se uvolní. Podklad se připravuje souběžně s DEM a při otáčení kamery se znovu nestahuje. Časový limit, chyba sítě či zrušení výpočtu uvolní mapovou instanci. Při chybě aplikace viditelně oznámí, že zůstává pouze výškový terén, a nevydává ho za načtený mapový podklad. Kredity OSM/OpenFreeMap zůstávají v patičce a zdrojovém registru.
 
 Vizuální WebGL kontrola dosud není potvrzená; automatické testy kontrolují bílou barvu napříč statusy, sever/jih textury, souřadnicové rohy, zachování skutečné geometrie a uvolnění mapy při úspěchu, chybě i zrušení.
+
+
+### Porovnání rázu krajiny
+
+Panel výhledu nabízí Dnes (ponechá evidované stávající objekty), S novými VTE (zvolený scénář a vlastní simulace) a Vedle sebe. Kamera, výška očí a měřítko se při přepnutí nemění. Porovnání využívá stávající sdílený stav compare/split v URL. Budoucí objekty ani jejich popisky nejsou v pohledu Dnes vidět. Směrové osvětlení s nižším podílem okolního světla zvýrazňuje skutečné svahy bez násobení výšek. Jde o ilustrační osvětlení. Rovinatý terén zůstává rovinatý. Mapové značky lesa a domů nejsou prostorové objekty; bez ověřených budov a vegetace nelze výsledek vydávat za realistické posouzení krajinného rázu.
