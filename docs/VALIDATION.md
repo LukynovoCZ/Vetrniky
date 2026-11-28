@@ -79,3 +79,7 @@ Grafika krajiny: letecké snímky / stylizovaná 3D krajina. Skutečný DEM a ro
 
 ### Výběrový modelový katalog (16. 11. 2026)
 10 záznamů / 5 výrobců / 3 doložené české reference a 7 moderních srovnávacích modelů. Ověřeny primární stránky Vestas, Nordex, ENERCON, ČEZ a developera EAB. Design life 25 let doložen pro dva typy Nordex (podmíněné prodloužení až 35) a E-175 EP5 6 MW podle listu 08/2022; u ostatních nezaměňována s obecnými tvrzeními nebo servisními smlouvami. Fotografie pouze odkazy. Zaznamenány limity projektových věží Nordex, rozdíly generací E-175 a zaokrouhlení/rozpor rotoru MM92 ve Věžnici. npm test: 77/77; npm run build úspěšně. Nové testy: původ a neznámé hodnoty, geometrie, filtry a DOM interakce. Dosavadní 89řádkový import ČSVE zachován a dál vyloučen z běžného sestavení. Vizuální kontrola stránky v prohlížeči neprovedena; bez veřejného nasazení.
+
+
+### Příprava sdílení (28. 11. 2026)
+Znovu provedeno npm test: 77/77; npm run build: úspěch, 5,35 MiB, výchozí balíček bez referenčního katalogu ČSVE. Doplněn docs/SDILENI.md a odkaz z README: správná pracovní větev, ZIP, lokální spuštění příjemce a předání scénáře. Kontrola git diff --check bez obsahových chyb. Žádné veřejné nasazení; vizuální WebGL kontrola zůstává neprovedená.

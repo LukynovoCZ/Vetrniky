@@ -2,6 +2,10 @@
 
 První MVP pro [issue #1](https://github.com/LukynovoCZ/Vetrniky/issues/1). MapLibre přehled, skutečný místní 3D terén a editor vlastních větrných turbín.
 
+## Aktuální verze a sdílení
+
+Nejnovější funkce jsou ve větvi [`feat/pin-panorama-benatky`](https://github.com/LukynovoCZ/Vetrniky/tree/feat/pin-panorama-benatky). [Návod pro předání, stažení ZIP a spuštění na jiném počítači](docs/SDILENI.md). Pracovní PR #3 navazuje na PR #2; změny zatím nejsou sloučené do main.
+
 ## Spuštění
 
 Node.js 22.15 nebo novější. Vývojové testy vyžadují npm ci:
