@@ -10,4 +10,16 @@ try{map=new MapClass({container:host,style:structuredClone(style),bounds:directi
 
 export const ORTHO_STYLE={version:8,sources:{ortho:{type:'raster',tiles:['https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'© ČÚZK, Ortofoto ČR, CC BY 4.0'}},layers:[{id:'ortho',type:'raster',source:'ortho',paint:{'raster-fade-duration':0}}]};
 // Sequential rendering keeps only one temporary WebGL context alive at a time.
-export async function renderLandscapeMaps(options){const levels=[];for(const radius of [...new Set([options.radius,Math.min(8000,options.radius),Math.min(1000,options.radius)])]){levels.push({...await renderTerrainMap({...options,radius,style:ORTHO_STYLE}),radius});}return levels;}
+export async function renderLandscapeMaps(options,{render=renderOrthophoto}={}){const levels=[];for(const radius of [...new Set([options.radius,Math.min(8000,options.radius),Math.min(1000,options.radius)])]){levels.push({...await render({...options,radius,style:ORTHO_STYLE}),radius});}return levels;}
+
+export function orthophotoRequest(origin,radius,size=2048){
+ const scale=20037508.342789244,[x,y]=mercatorTile(...origin,0),cx=(x*2-1)*scale,cy=(1-y*2)*scale,half=radius/Math.cos(origin[1]*Math.PI/180),box=[cx-half,cy-half,cx+half,cy+half];
+ const lon=x=>x/scale*180,lat=y=>Math.atan(Math.sinh(y/scale*Math.PI))*180/Math.PI;
+ const params=new URLSearchParams({bbox:box.join(','),bboxSR:'3857',imageSR:'3857',size:size+','+size,format:'jpg',f:'image'});
+ return {url:'https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/export?'+params,bounds:{west:lon(box[0]),south:lat(box[1]),east:lon(box[2]),north:lat(box[3])}};
+}
+export async function renderOrthophoto({origin,radius,signal,size=2048,fetchImpl=globalThis.fetch,decode=globalThis.createImageBitmap,documentRef=globalThis.document,timeoutMs=30000}){
+ if(!decode||!documentRef)throw Error('Ortofoto renderer unavailable.');
+ const request=orthophotoRequest(origin,radius,size),controller=new AbortController(),abort=()=>controller.abort(signal.reason);if(signal.aborted)abort();else signal.addEventListener('abort',abort,{once:true});const timer=setTimeout(()=>controller.abort(new Error('ČÚZK: časový limit ortofota.')),timeoutMs);let bitmap;
+ try{const response=await fetchImpl(request.url,{signal:controller.signal,mode:'cors'});if(!response.ok)throw Error('ČÚZK: HTTP '+response.status);if(!response.headers.get('content-type')?.startsWith('image/'))throw Error('ČÚZK nevrátil obrazová data.');bitmap=await decode(await response.blob());controller.signal.throwIfAborted();if(bitmap.width!==size||bitmap.height!==size)throw Error('ČÚZK vrátil jiný rozměr snímku.');const canvas=documentRef.createElement('canvas');canvas.width=canvas.height=size;const ctx=canvas.getContext('2d');if(!ctx)throw Error('Ortofoto nelze vykreslit.');ctx.drawImage(bitmap,0,0);ctx.getImageData(0,0,1,1);return {canvas,bounds:request.bounds,width:size,height:size};}finally{clearTimeout(timer);signal.removeEventListener('abort',abort);bitmap?.close();}
+}

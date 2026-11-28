@@ -8,7 +8,7 @@ test('aborting a map render releases its GPU owner and offscreen container',asyn
 
 test('orthophoto detail is bounded to three nested extents and uses the verified Czech service',async()=>{
  const {renderLandscapeMaps,ORTHO_STYLE}=await import('../terrain-map.mjs'),env=setup();
- const levels=await renderLandscapeMaps({origin,radius:40000,signal:new AbortController().signal,MapClass:env.MapMock,documentRef:env.dom.window.document,size:1024});
+ const levels=await renderLandscapeMaps({origin,radius:40000,signal:new AbortController().signal,MapClass:env.MapMock,documentRef:env.dom.window.document,size:1024},{render:renderTerrainMap});
  assert.deepEqual(levels.map(l=>l.radius),[40000,8000,1000]);assert.equal(env.removed,3);assert.equal(env.dom.window.document.body.children.length,0);
  assert.equal(ORTHO_STYLE.sources.ortho.tileSize,256);assert.ok(ORTHO_STYLE.sources.ortho.tiles[0].endsWith("ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}"));assert.match(ORTHO_STYLE.sources.ortho.attribution,/CC BY 4.0/);env.dom.window.close();
 });
@@ -16,6 +16,23 @@ test('orthophoto detail is bounded to three nested extents and uses the verified
 test('each arbitrary observer gets freshly centred orthophoto extents at every detail level',async()=>{
  const {renderLandscapeMaps}=await import('../terrain-map.mjs');
  const places=[[14.822584,50.290909],[14.7,50.4],[13.93,50.55]];
- const extents=[];for(const point of places){const env=setup();await renderLandscapeMaps({origin:point,radius:20000,signal:new AbortController().signal,MapClass:env.MapMock,documentRef:env.dom.window.document,size:1024});const b=env.options.bounds;assert.ok(b[0][0]<point[0]&&b[1][0]>point[0]);assert.ok(b[0][1]<point[1]&&b[1][1]>point[1]);extents.push(b);assert.equal(env.removed,3);env.dom.window.close();}
+ const extents=[];for(const point of places){const env=setup();await renderLandscapeMaps({origin:point,radius:20000,signal:new AbortController().signal,MapClass:env.MapMock,documentRef:env.dom.window.document,size:1024},{render:renderTerrainMap});const b=env.options.bounds;assert.ok(b[0][0]<point[0]&&b[1][0]>point[0]);assert.ok(b[0][1]<point[1]&&b[1][1]>point[1]);extents.push(b);assert.equal(env.removed,3);env.dom.window.close();}
  assert.notDeepEqual(extents[0],extents[1]);assert.notDeepEqual(extents[1],extents[2]);
+});
+
+test('direct orthophoto export is square, centred on the pin and georeferenced independently of MapLibre',async()=>{
+ const {orthophotoRequest,renderOrthophoto}=await import('../terrain-map.mjs'),point=[15.11439,49.66159],request=orthophotoRequest(point,1000,512),u=new URL(request.url),box=u.searchParams.get('bbox').split(',').map(Number);
+ assert.equal(u.searchParams.get('bboxSR'),'3857');assert.equal(u.searchParams.get('size'),'512,512');assert.ok(Math.abs((box[2]-box[0])-(box[3]-box[1]))<1e-7);const uv=terrainMapUV(point,request.bounds);assert.ok(Math.abs(uv[0]-.5)<1e-10&&Math.abs(uv[1]-.5)<1e-10);
+ const env=setup();let closed=0,requested;const result=await renderOrthophoto({origin:point,radius:1000,size:512,signal:new AbortController().signal,documentRef:env.dom.window.document,fetchImpl:async url=>{requested=url;return {ok:true,headers:new Headers({'content-type':'image/jpeg'}),blob:async()=>new Blob()};},decode:async()=>({width:512,height:512,close(){closed++;}})});
+ assert.equal(requested,request.url);assert.deepEqual(result.bounds,request.bounds);assert.equal(result.canvas.width,512);assert.equal(closed,1);assert.equal(env.copied,1);env.dom.window.close();
+});
+test('orthophoto HTTP and non-image service errors are not accepted as a landscape',async()=>{
+ const {renderOrthophoto}=await import('../terrain-map.mjs'),env=setup(),base={origin,radius:1000,signal:new AbortController().signal,documentRef:env.dom.window.document,decode(){throw Error('must not decode');}};
+ await assert.rejects(renderOrthophoto({...base,fetchImpl:async()=>({ok:false,status:503})}),/HTTP 503/);
+ await assert.rejects(renderOrthophoto({...base,fetchImpl:async()=>({ok:true,headers:new Headers({'content-type':'application/json'})})}),/obrazová data/);env.dom.window.close();
+});
+test('aborted orthophoto exports stop and decoded images are closed even on a wrong size',async()=>{
+ const {renderOrthophoto}=await import('../terrain-map.mjs'),env=setup(),controller=new AbortController();controller.abort();let closed=0;
+ const opts={origin,radius:1000,documentRef:env.dom.window.document,fetchImpl:async(_url,{signal})=>{signal.throwIfAborted();return {ok:true,headers:new Headers({'content-type':'image/jpeg'}),blob:async()=>new Blob()};},decode:async()=>({width:1,height:1,close(){closed++;}})};
+ await assert.rejects(renderOrthophoto({...opts,signal:controller.signal}),{name:'AbortError'});await assert.rejects(renderOrthophoto({...opts,signal:new AbortController().signal}),/rozměr/);assert.equal(closed,1);env.dom.window.close();
 });

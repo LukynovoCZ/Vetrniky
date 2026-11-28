@@ -133,7 +133,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "checkedAt": "2026-11-15",
-      "note": "Online rastrové dlaždice EPSG:3857. Ověřena metadata mřížky a HTTP 200 image/jpeg s CORS pro lokální náhled. Datum snímkování se liší podle území. Pouze textura skutečného terénu; žádná odvozená výška budov nebo stromů. Přizpůsobeno pro 3D promítnutí."
+      "note": "Online rastrové dlaždice EPSG:3857. Ověřena metadata mřížky a HTTP 200 image/jpeg s CORS pro lokální náhled. Datum snímkování se liší podle území. Pouze textura skutečného terénu; žádná odvozená výška budov nebo stromů. Přizpůsobeno pro 3D promítnutí. Přímý obrazový export EPSG:3857 nahradil pomocnou WebGL mapu; pro 15.11439 E, 49.66159 N ověřeny 3 JPEG 2048×2048 (40/8/1 km), HTTP 200 a CORS.",
+      "exportUrl": "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/export"
     }
   ]
 }

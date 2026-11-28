@@ -67,3 +67,7 @@ Ortofoto ČR ČÚZK CC BY 4.0 nahrazuje přiblížené mapové značky. Tři nav
 
 ### Libovolný špendlík (15. 11. 2026)
 Ortofoto se načítá nezávisle na běžném mapovém stylu. Přesunout špendlík rovnou aktivuje nový výběr. npm test: 61/61, včetně tří různých souřadnic pro textury a opakovaného načtení panoramatu, které odstraní předchozí turbíny a přepočítá kandidáty. npm run build: 5,31 MiB, katalog vyloučen. Vizuální WebGL ověření nebylo dostupné; bez veřejného nasazení.
+
+
+### Oprava selhání ortofota po přesunu (15. 11. 2026)
+Ze snímku uživatele byl doložen náhradní podklad OpenFreeMap, nikoli úspěšné ortofoto; přesná chyba původního rendereru nebyla zachycena. Nová cesta získává obraz přímo přes REST export, bez pomocné WebGL mapy. Pro 15.11439 E, 49.66159 N: všechny tři snímky 2048×2048 HTTP 200 image/jpeg, CORS pro localhost, velikosti 1601886 / 1159135 / 751386 B. Nejbližší snímek vizuálně prohlédnut a obsahuje pole, cesty i skutečnou zástavbu. Chyby ortofota se zobrazují v panelu i oznámení výhledu. npm test: 64/64, včetně přímého exportu, Mercator georeference, chyb HTTP/JSON, rušení a zavírání dekódovaných obrazů. npm run build úspěšně. Kompletní WebGL výsledek v prohlížeči nadále vizuálně neověřen; bez veřejného nasazení.

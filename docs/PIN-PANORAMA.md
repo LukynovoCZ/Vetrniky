@@ -76,3 +76,7 @@ Výhled používá Ortofoto ČR © ČÚZK, CC BY 4.0, online službu ORTOFOTO_WM
 
 
 Ortofoto i všechny tři úrovně detailu jsou společné pro libovolný špendlík v ČR, nikoli jen vzor Benátky. Přesunout špendlík vrátí přehled a rovnou aktivuje výběr nového stanoviště. Přesun ruší předchozí načítání a přepočítává kandidáty, terén i georeferenci. Scénář uživatele zůstává zachován; samotná nová poloha nezapíná modelové rozmístění. Nedostupnost zdroje je hlášena a nenahrazuje se krajinou jiného místa.
+
+
+### Oprava náhradní mapy při přesunu
+Ortofoto se nově získává přímo přes obrazový export REST ČÚZK v EPSG:3857. Každý čtvercový výřez má vlastní přesný Mercator rozsah a canvas texturu; pro ortofoto se nezakládají pomocné WebGL mapy. Náhradní běžná mapa zůstává při chybě dostupná, ale důvod chyby ortofota je viditelný v panelu i ve zprávě výhledu. Přímý export byl ověřen pro souřadnice ze snímku uživatele 15.11439 E, 49.66159 N.
