@@ -41,3 +41,7 @@ Lokální náhled obsahuje 89 instalačních záznamů ČSVE a výběr výrobce/
 ## Licence
 
 Kód aplikace zachovává AGPL-3.0-or-later a autorství izomapy Adama Klatovského. Model turbine.gltf je místní schematický model v metrech. Three.js a jeho loader MIT; MapLibre BSD-3-Clause. Data mají vlastní licence a nejistoty v registru, credits/ a vendor/. Původní KONTROLNI-SOUCTY.json patří exportnímu ZIP, nikoli současným upraveným souborům.
+
+
+## Modelový katalog
+Na /katalog.html je výběrový katalog 10 technických typů a českých referencí s filtrem, rozměry, životností a odkazy na fotografie. Strukturované zdroje: data/turbine-models.json. Jde o vlastní rešerši primárních technických faktů, nikoli kopii seznamu ČSVE; ten má nadále samostatné licenční omezení. Fotografie se nekopírují.

@@ -18,3 +18,5 @@
 .lookout-summary strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lookout-chip[data-active=true],.lookout-label[data-active=true]{border:2px solid #a56b2a;background:#fff9e8}
 
 .pin-impact{display:flex;gap:5px;margin:12px 0}.pin-impact button{flex:1;padding:9px 5px;font-size:11px;border:1px solid #7699a6;border-radius:4px;background:#fff;color:#244a5a}.pin-impact button:hover,.pin-impact button:focus-visible{background:#dcebf0;outline:2px solid #447b91}
+
+.catalog-nav{font-size:13px;color:#263c32;margin:0 14px;text-underline-offset:4px}@media(max-width:620px){header .edition{display:none}.catalog-nav{font-size:10px;margin:0 7px}}

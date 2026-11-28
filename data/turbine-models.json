@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-16",
+  "scope": "Výběrový katalog 10 typů a konkrétních referenčních provedení. Není úplný registr elektráren ani seznam schválených projektů.",
+  "methodology": "Vlastní stručný přepis jednotlivých technických faktů z primárních stránek výrobců a provozovatelů, nikoli kopie tabulky ČSVE. Fotografie pouze odkazovány, nejsou převzaty. Životnost je návrhový údaj, nikoli záruka, stáří ani délka servisní smlouvy.",
+  "models": [
+    {
+      "id": "vestas-v150-4-2",
+      "manufacturer": "Vestas",
+      "model": "V150-4.2 MW",
+      "category": "modern",
+      "relevance": "Srovnávací model pro nízké až střední větrné podmínky; vhodnost pro konkrétní místo v ČR nebyla posouzena.",
+      "powerMw": 4.2,
+      "rotorDiameterM": 150,
+      "hubHeightsM": [
+        105,
+        123,
+        145,
+        155,
+        166
+      ],
+      "hubMaxM": null,
+      "designLifeYears": null,
+      "lifeExtensionYears": null,
+      "lifetimeNote": "Návrhová životnost nebyla ve zkontrolovaném zdroji doložena.",
+      "sourceUrl": "https://www.vestas.com/en/energy-solutions/onshore-wind-turbines/4-mw-platform/V150-4-2-MW",
+      "photoUrl": "https://www.vestas.com/en/energy-solutions/onshore-wind-turbines/4-mw-platform/V150-4-2-MW",
+      "photoNote": "Fotografie / galerie na stránce výrobce nebo provozovatele. Odkaz nezakládá právo snímky dále používat.",
+      "checkedAt": "2026-11-16",
+      "notes": [
+        "Výšky věží mají odlišné IEC/DIBt varianty; nejsou automaticky schválené pro českou lokalitu."
+      ]
+    },
+    {
+      "id": "vestas-v162-6-2",
+      "manufacturer": "Vestas",
+      "model": "V162-6.2 MW",
+      "category": "modern",
+      "relevance": "Srovnávací model pro nízké až střední větrné podmínky; vhodnost pro konkrétní místo v ČR nebyla posouzena.",
+      "powerMw": 6.2,
+      "rotorDiameterM": 162,
+      "hubHeightsM": [
+        119,
+        125,
+        149,
+        166,
+        169
+      ],
+      "hubMaxM": null,
+      "designLifeYears": null,
+      "lifeExtensionYears": null,
+      "lifetimeNote": "Návrhová životnost nebyla ve zkontrolovaném zdroji doložena.",
+      "sourceUrl": "https://www.vestas.com/en/energy-solutions/onshore-wind-turbines/enventus-platform/v162-6-2-mw",
+      "photoUrl": "https://www.vestas.com/en/energy-solutions/onshore-wind-turbines/enventus-platform/v162-6-2-mw",
+      "photoNote": "Fotografie / galerie na stránce výrobce nebo provozovatele. Odkaz nezakládá právo snímky dále používat.",
+      "checkedAt": "2026-11-16",
+      "notes": [
+        "Uveden jmenovitý režim 6,2 MW; další výkonové režimy jsou samostatné konfigurace.",
+        "Údaj „40 years“ na stránce znamená zkušenost výrobce, nikoli životnost turbíny."
+      ]
+    },
+    {
+      "id": "vestas-v172-7-2",
+      "manufacturer": "Vestas",
+      "model": "V172-7.2 MW",
+      "category": "modern",
+      "relevance": "Srovnávací model pro nízké až střední větrné podmínky; vhodnost pro konkrétní místo v ČR nebyla posouzena.",
+      "powerMw": 7.2,
+      "rotorDiameterM": 172,
+      "hubHeightsM": [
+        114,
+        150,
+        164,
+        166,
+        175,
+        199
+      ],
+      "hubMaxM": null,
+      "designLifeYears": null,
+      "lifeExtensionYears": null,
+      "lifetimeNote": "Návrhová životnost nebyla ve zkontrolovaném zdroji doložena.",
+      "sourceUrl": "https://www.vestas.com/en/energy-solutions/onshore-wind-turbines/enventus-platform/V172-7-2-MW",
+      "photoUrl": "https://www.vestas.com/en/energy-solutions/onshore-wind-turbines/enventus-platform/V172-7-2-MW",
+      "photoNote": "Fotografie / galerie na stránce výrobce nebo provozovatele. Odkaz nezakládá právo snímky dále používat.",
+      "checkedAt": "2026-11-16",
+      "notes": [
+        "Věže 164/175/199 m jsou na stránce uvedeny jako DIBt, ostatní jako IEC S.",
+        "Údaj „40 years“ nevyjadřuje návrhovou životnost."
+      ]
+    },
+    {
+      "id": "nordex-n163-6x",
+      "manufacturer": "Nordex",
+      "model": "N163/6.X",
+      "category": "modern",
+      "relevance": "Srovnávací model pro nízké až střední větrné podmínky; vhodnost pro konkrétní místo v ČR nebyla posouzena.",
+      "powerMw": null,
+      "rotorDiameterM": 163,
+      "hubHeightsM": [],
+      "hubMaxM": 164,
+      "designLifeYears": 25,
+      "lifeExtensionYears": 35,
+      "lifetimeNote": "25 let návrhová životnost; až 35 let jen podle konkrétních podmínek lokality a potvrzené konfigurace.",
+      "sourceUrl": "https://www.nordex-online.com/en/product/n163-6-x/",
+      "photoUrl": "https://www.nordex-online.com/en/product/n163-6-x/",
+      "photoNote": "Fotografie / galerie na stránce výrobce nebo provozovatele. Odkaz nezakládá právo snímky dále používat.",
+      "checkedAt": "2026-11-16",
+      "notes": [
+        "Výrobce uvádí pouze výšku osy do 164 m podle projektu; nejde o seznam certifikovaných variant.",
+        "Horní mez výkonu řady 6.X není přepsána na jednu pevnou hodnotu."
+      ],
+      "powerLabel": "6,0–6.X MW · podle režimu"
+    },
+    {
+      "id": "nordex-n175-6x",
+      "manufacturer": "Nordex",
+      "model": "N175/6.X",
+      "category": "modern",
+      "relevance": "Srovnávací model pro nízké až střední větrné podmínky; vhodnost pro konkrétní místo v ČR nebyla posouzena.",
+      "powerMw": null,
+      "rotorDiameterM": 175,
+      "hubHeightsM": [],
+      "hubMaxM": 179,
+      "designLifeYears": 25,
+      "lifeExtensionYears": 35,
+      "lifetimeNote": "25 let; možnost až 35 let je podmíněná lokalitou, nikoli obecná záruka.",
+      "sourceUrl": "https://www.nordex-online.com/en/product/n175-6-x/",
+      "photoUrl": "https://www.nordex-online.com/en/product/n175-6-x/",
+      "photoNote": "Fotografie / galerie na stránce výrobce nebo provozovatele. Odkaz nezakládá právo snímky dále používat.",
+      "checkedAt": "2026-11-16",
+      "notes": [
+        "Pro nízké a střední rychlosti větru. Výrobce uvádí osu do 179 m podle projektu; přesné provedení je nutné ověřit."
+      ],
+      "powerLabel": "6,0–6.X MW · podle režimu"
+    },
+    {
+      "id": "enercon-e138-ep3-e3",
+      "manufacturer": "ENERCON",
+      "model": "E-138 EP3 E3",
+      "category": "modern",
+      "relevance": "Srovnávací model pro nízké až střední větrné podmínky; vhodnost pro konkrétní místo v ČR nebyla posouzena.",
+      "powerMw": 4.26,
+      "rotorDiameterM": 138,
+      "hubHeightsM": [
+        81,
+        99,
+        111,
+        131,
+        160
+      ],
+      "hubMaxM": null,
+      "designLifeYears": null,
+      "lifeExtensionYears": null,
+      "lifetimeNote": "Návrhová životnost nebyla ve zkontrolovaném zdroji doložena.",
+      "sourceUrl": "https://www.enercon.de/en/turbines/e-138-ep3",
+      "photoUrl": "https://www.enercon.de/en/turbines/e-138-ep3",
+      "photoNote": "Fotografie / galerie na stránce výrobce nebo provozovatele. Odkaz nezakládá právo snímky dále používat.",
+      "checkedAt": "2026-11-16",
+      "notes": [
+        "Není zaměnitelné s jinými výkonovými generacemi E-138."
+      ]
+    },
+    {
+      "id": "enercon-e175-ep5-6mw",
+      "manufacturer": "ENERCON",
+      "model": "E-175 EP5 · 6 MW (list 08/2022)",
+      "category": "modern",
+      "relevance": "Srovnávací model pro nízké až střední větrné podmínky; vhodnost pro konkrétní místo v ČR nebyla posouzena.",
+      "powerMw": 6,
+      "rotorDiameterM": 175,
+      "hubHeightsM": [
+        112,
+        132,
+        162
+      ],
+      "hubMaxM": null,
+      "designLifeYears": 25,
+      "lifeExtensionYears": null,
+      "lifetimeNote": "25 let IEC S podle listu 08/2022 pro 6MW provedení; nepřenášet automaticky na novější 7MW E2.",
+      "sourceUrl": "https://www.enercon.de/en/turbines/e-175-ep5",
+      "photoUrl": "https://www.enercon.de/en/turbines/e-175-ep5",
+      "photoNote": "Aktuální stránka obsahuje fotografie rodiny E-175 EP5; není důkazem totožnosti s listem 08/2022. Fotografie nejsou převzaty.",
+      "checkedAt": "2026-11-16",
+      "notes": [
+        "Parametry a životnost podle historického listu 08/2022; aktuální stránka společně představuje i novější 7MW verze.",
+        "Aktuální dostupnost tohoto konkrétního provedení není potvrzena."
+      ],
+      "specificationUrl": "https://assets-global.website-files.com/64c38ca9b1a2e59bd5b7d64a/65685f6d89f9bf514df698ce_ENERCON%20E-175%20EP5%20en.pdf"
+    },
+    {
+      "id": "enercon-e82-krystofovy",
+      "manufacturer": "ENERCON",
+      "model": "E-82 · 2 MW, Kryštofovy Hamry",
+      "category": "czech-reference",
+      "relevance": "Doložený český referenční park Kryštofovy Hamry; parametry této instalace, nikoli celé rodiny E-82.",
+      "powerMw": 2,
+      "rotorDiameterM": 82,
+      "hubHeightsM": [
+        78
+      ],
+      "hubMaxM": null,
+      "designLifeYears": null,
+      "lifeExtensionYears": null,
+      "lifetimeNote": "Návrhová životnost nebyla ve zkontrolovaném zdroji doložena.",
+      "sourceUrl": "https://www.eab-newenergy.eu/index.php/en/references/45-windpark-projektentwicklung",
+      "photoUrl": "https://www.eab-newenergy.eu/index.php/en/references/45-windpark-projektentwicklung",
+      "photoNote": "Fotografie / galerie na stránce výrobce nebo provozovatele. Odkaz nezakládá právo snímky dále používat.",
+      "checkedAt": "2026-11-16",
+      "notes": [
+        "Výkon 2 MW na jednotku odpovídá 21 turbínám / 42 MW v referenci developera.",
+        "Označení E2 není z této reference dovozováno."
+      ],
+      "specificationUrl": "https://docs.wind-watch.org/Enercon.pdf"
+    },
+    {
+      "id": "repower-mm92-veznice",
+      "manufacturer": "REpower Systems",
+      "model": "MM92 · Věžnice",
+      "category": "czech-reference",
+      "relevance": "Doložená instalace Věžnice podle provozovatele ČEZ.",
+      "powerMw": 2.05,
+      "rotorDiameterM": 92.5,
+      "hubHeightsM": [
+        80
+      ],
+      "hubMaxM": null,
+      "designLifeYears": null,
+      "lifeExtensionYears": null,
+      "lifetimeNote": "Návrhová životnost nebyla ve zkontrolovaném zdroji doložena.",
+      "sourceUrl": "https://www.cez.cz/cs/o-cez/vyrobni-zdroje/obnovitelne-zdroje/vitr/provozovane-vetrne-elektrarny/vetrne-elektrarny-veznice-58113",
+      "photoUrl": "https://www.cez.cz/cs/o-cez/vyrobni-zdroje/obnovitelne-zdroje/vitr/provozovane-vetrne-elektrarny/vetrne-elektrarny-veznice-58113",
+      "photoNote": "Fotografie / galerie na stránce výrobce nebo provozovatele. Odkaz nezakládá právo snímky dále používat.",
+      "checkedAt": "2026-11-16",
+      "notes": [
+        "ČEZ zaokrouhluje špičku na 126,3 m; přesný výpočet z 80 + 92,5/2 je 126,25 m.",
+        "ČSVE uvádí rotor 92 m; tento katalog uchovává 92,5 m podle provozovatele a nepřepisuje původní import."
+      ]
+    },
+    {
+      "id": "wikov-w2000-janov",
+      "manufacturer": "Wikov Wind",
+      "model": "W 2000 SPG · Janov",
+      "category": "czech-reference",
+      "relevance": "Český výrobce a doložená instalace Janov u Litomyšle podle ČEZ.",
+      "powerMw": 2,
+      "rotorDiameterM": 80,
+      "hubHeightsM": [
+        80
+      ],
+      "hubMaxM": null,
+      "designLifeYears": null,
+      "lifeExtensionYears": null,
+      "lifetimeNote": "Návrhová životnost nebyla ve zkontrolovaném zdroji doložena.",
+      "sourceUrl": "https://www.cez.cz/cs/o-cez/vyrobni-zdroje/obnovitelne-zdroje/vitr/provozovane-vetrne-elektrarny/vetrne-elektrarny-janov-58083",
+      "photoUrl": "https://virtualniprohlidky.cez.cz/cez-janov/",
+      "photoNote": "Fotografie / galerie na stránce výrobce nebo provozovatele. Odkaz nezakládá právo snímky dále používat.",
+      "checkedAt": "2026-11-16",
+      "notes": [
+        "Rozměry 80/80 m jsou doloženy provozovatelem a jeho virtuální prohlídkou. Nepřiřazovat podle podobného názvu parametry jiné varianty W2000."
+      ]
+    }
+  ]
+}
