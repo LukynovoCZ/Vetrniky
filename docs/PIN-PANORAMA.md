@@ -69,3 +69,7 @@ Vizuální WebGL kontrola dosud není potvrzená; automatické testy kontrolují
 ### Porovnání rázu krajiny
 
 Panel výhledu nabízí Dnes (ponechá evidované stávající objekty), S novými VTE (zvolený scénář a vlastní simulace) a Vedle sebe. Kamera, výška očí a měřítko se při přepnutí nemění. Porovnání využívá stávající sdílený stav compare/split v URL. Budoucí objekty ani jejich popisky nejsou v pohledu Dnes vidět. Směrové osvětlení s nižším podílem okolního světla zvýrazňuje skutečné svahy bez násobení výšek. Jde o ilustrační osvětlení. Rovinatý terén zůstává rovinatý. Mapové značky lesa a domů nejsou prostorové objekty; bez ověřených budov a vegetace nelze výsledek vydávat za realistické posouzení krajinného rázu.
+
+
+### Rozpoznatelné okolí – ortofoto
+Výhled používá Ortofoto ČR © ČÚZK, CC BY 4.0, online službu ORTOFOTO_WM v EPSG:3857. Textury se načítají postupně pro prstence 0–1 km, 1–8 km a 8 km až zvolený dosah. Každý má vlastní georeferenci; nejbližší okolí už nesdílí jedinou texturu s horizontem 40 km. Při nedostupnosti ortofota se použije původní mapový styl a odlišná atribuce. Letecký snímek není prostorový model budov/vegetace a nemění výpočet terénní viditelnosti. Datum snímkování závisí na místě; nejde o živý obraz. Licence ověřena 15. 11. 2026: https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R . Služba: https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer .

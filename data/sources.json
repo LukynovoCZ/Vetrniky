@@ -124,6 +124,16 @@
       "checkedAt": "2026-11-15",
       "license": "Vlastní výpočet AGPL-3.0-or-later; podkladové DEM mají samostatné kredity.",
       "note": "Sférická geometrie a terénní profily ze streamovaných Terrarium dlaždic z9–12; bez budov, vegetace a atmosféry. Jen teoretická viditelnost horního bodu. Vzor Benátky u zámku je orientační a modelové turbíny nejsou plánované stavby."
+    },
+    {
+      "id": "cuzk-orthophoto",
+      "name": "Ortofoto ČR – ČÚZK / Zeměměřický úřad",
+      "url": "https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R",
+      "serviceUrl": "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "checkedAt": "2026-11-15",
+      "note": "Online rastrové dlaždice EPSG:3857. Ověřena metadata mřížky a HTTP 200 image/jpeg s CORS pro lokální náhled. Datum snímkování se liší podle území. Pouze textura skutečného terénu; žádná odvozená výška budov nebo stromů. Přizpůsobeno pro 3D promítnutí."
     }
   ]
 }

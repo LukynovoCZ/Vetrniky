@@ -59,3 +59,7 @@ Přidané testy bílé barvy VTE napříč statusy, identity metrické geometrie
 ### Čitelnější porovnání krajiny (15. 11. 2026)
 
 Přidáno Dnes / S novými VTE / Vedle sebe na stejném stanovišti, bez změny rozměrů a výšek. Zesílen směrový podíl osvětlení skutečného reliéfu; žádné násobení výšek. npm test: 57/57. npm run build: úspěch, katalog nadále vyloučen. Nový test ověřuje ovládání porovnání a zachování stanoviště/záběru. Vizuální WebGL kontrola nebyla dostupná; prostorové budovy a vegetace nejsou tímto doplněny.
+
+
+### Rozpoznatelné okolí špendlíku (15. 11. 2026)
+Ortofoto ČR ČÚZK CC BY 4.0 nahrazuje přiblížené mapové značky. Tři navazující prstence textur 0–1 / 1–8 / 8–dosah km se načítají postupně. Ověřena oficiální REST metadata EPSG:3857, 256px mřížka; skutečná dlaždice 12/1384/2216: HTTP 200, image/jpeg, 27497 B, CORS pro http://127.0.0.1:8000. Lokální modul HTTP 200. Automatické testy: 59/59, včetně georeference, navázání prstenců, importu/rozměrů a zachování panoramatu. npm run build úspěšně; katalog ČSVE vyloučen. Vizuální WebGL ověření na obrazovce nebylo provedeno; letecká textura nedoplňuje prostorovou vegetaci/budovy. Veřejně nenasazeno.

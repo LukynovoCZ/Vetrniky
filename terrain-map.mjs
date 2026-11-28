@@ -7,3 +7,7 @@ function finish(error){if(finished)return;finished=true;clearTimeout(timer);sign
 function abort(){finish(new DOMException('Zrušeno','AbortError'));}
 try{map=new MapClass({container:host,style:structuredClone(style),bounds:directionBounds(origin,radius/1000),fitBoundsOptions:{padding:0},bearing:0,pitch:0,interactive:false,attributionControl:false,renderWorldCopies:false,pixelRatio:1,preserveDrawingBuffer:true,fadeDuration:0,maxTileCacheSize:48});map.on('error',e=>finish(Error('Mapový podklad: '+(e.error?.message||'chyba zdroje'))));map.on('idle',()=>finish());signal.addEventListener('abort',abort,{once:true});timer=setTimeout(()=>finish(Error('Načítání mapového podkladu překročilo časový limit.')),timeoutMs);if(signal.aborted)abort();}catch(e){finish(e);}
 });}
+
+export const ORTHO_STYLE={version:8,sources:{ortho:{type:'raster',tiles:['https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'© ČÚZK, Ortofoto ČR, CC BY 4.0'}},layers:[{id:'ortho',type:'raster',source:'ortho',paint:{'raster-fade-duration':0}}]};
+// Sequential rendering keeps only one temporary WebGL context alive at a time.
+export async function renderLandscapeMaps(options){const levels=[];for(const radius of [...new Set([options.radius,Math.min(8000,options.radius),Math.min(1000,options.radius)])]){levels.push({...await renderTerrainMap({...options,radius,style:ORTHO_STYLE}),radius});}return levels;}
