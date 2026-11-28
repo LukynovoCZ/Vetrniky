@@ -12,3 +12,10 @@ test('orthophoto detail is bounded to three nested extents and uses the verified
  assert.deepEqual(levels.map(l=>l.radius),[40000,8000,1000]);assert.equal(env.removed,3);assert.equal(env.dom.window.document.body.children.length,0);
  assert.equal(ORTHO_STYLE.sources.ortho.tileSize,256);assert.ok(ORTHO_STYLE.sources.ortho.tiles[0].endsWith("ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}"));assert.match(ORTHO_STYLE.sources.ortho.attribution,/CC BY 4.0/);env.dom.window.close();
 });
+
+test('each arbitrary observer gets freshly centred orthophoto extents at every detail level',async()=>{
+ const {renderLandscapeMaps}=await import('../terrain-map.mjs');
+ const places=[[14.822584,50.290909],[14.7,50.4],[13.93,50.55]];
+ const extents=[];for(const point of places){const env=setup();await renderLandscapeMaps({origin:point,radius:20000,signal:new AbortController().signal,MapClass:env.MapMock,documentRef:env.dom.window.document,size:1024});const b=env.options.bounds;assert.ok(b[0][0]<point[0]&&b[1][0]>point[0]);assert.ok(b[0][1]<point[1]&&b[1][1]>point[1]);extents.push(b);assert.equal(env.removed,3);env.dom.window.close();}
+ assert.notDeepEqual(extents[0],extents[1]);assert.notDeepEqual(extents[1],extents[2]);
+});

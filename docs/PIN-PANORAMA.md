@@ -73,3 +73,6 @@ Panel výhledu nabízí Dnes (ponechá evidované stávající objekty), S nový
 
 ### Rozpoznatelné okolí – ortofoto
 Výhled používá Ortofoto ČR © ČÚZK, CC BY 4.0, online službu ORTOFOTO_WM v EPSG:3857. Textury se načítají postupně pro prstence 0–1 km, 1–8 km a 8 km až zvolený dosah. Každý má vlastní georeferenci; nejbližší okolí už nesdílí jedinou texturu s horizontem 40 km. Při nedostupnosti ortofota se použije původní mapový styl a odlišná atribuce. Letecký snímek není prostorový model budov/vegetace a nemění výpočet terénní viditelnosti. Datum snímkování závisí na místě; nejde o živý obraz. Licence ověřena 15. 11. 2026: https://geoportal.gov.cz/php/micka/record/basic/CZ-CUZK-ORTOFOTO-R . Služba: https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer .
+
+
+Ortofoto i všechny tři úrovně detailu jsou společné pro libovolný špendlík v ČR, nikoli jen vzor Benátky. Přesunout špendlík vrátí přehled a rovnou aktivuje výběr nového stanoviště. Přesun ruší předchozí načítání a přepočítává kandidáty, terén i georeferenci. Scénář uživatele zůstává zachován; samotná nová poloha nezapíná modelové rozmístění. Nedostupnost zdroje je hlášena a nenahrazuje se krajinou jiného místa.

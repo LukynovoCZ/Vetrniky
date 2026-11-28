@@ -28,3 +28,13 @@ test('terrain detail annuli share the same metric boundary without drawing the c
  const min=Math.min(...Array.from(new Set(far.indices),i=>radius(far,i)));assert.ok(min>7999&&min<8001);
  const end=near.positions.length/3-36;assert.ok(Math.abs(radius(near,end)-min)<.01);assert.equal(far.base,near.base);
 });
+
+test('moving the observer reloads its terrain and candidates rather than reusing the example scene',async()=>{
+ const {PanoramaView}=await import('../panorama.mjs'),{DemSampler}=await import('../dem.mjs'),{destination}=await import('../visibility.mjs'),original=DemSampler.prototype.prepare,calls=[];
+ DemSampler.prototype.prepare=async function(origin){calls.push([...origin]);return {sample:()=>200,tileCount:1};};
+ try{const state={...readState(''),mode:'panorama',rangeKm:20,scenario:'model'},fake={objects:new T.Group(),scene:new T.Scene(),camera:new T.PerspectiveCamera(),el:{hidden:true},report(){},notice(){},onCamera(){},resize(){},clear:PanoramaView.prototype.clear,look:PanoramaView.prototype.look,focus:PanoramaView.prototype.focus};
+ const first=[14.82,50.29],second=[13.93,50.55],data={existing:{features:[]},planned:{features:[]},simulation:{features:[]},model:{features:[{geometry:{type:'Point',coordinates:destination(first,0,5000)},properties:{id:'test',status:'model',hubHeight:175,rotorDiameter:150}}]}};
+ await PanoramaView.prototype.load.call(fake,first,data,state);assert.equal(fake.results.length,1);state.lookHeading=null;
+ await PanoramaView.prototype.load.call(fake,second,data,state);assert.deepEqual(calls,[first,second]);assert.equal(fake.results.length,0);assert.deepEqual(fake.lastReport.origin,second);assert.equal(fake.camera.position.y,1.7);assert.equal(fake.objects.children.filter(o=>o.userData.sharedModel).length,0);fake.clear();
+ }finally{DemSampler.prototype.prepare=original;}
+});

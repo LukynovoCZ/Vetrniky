@@ -63,3 +63,7 @@ Přidáno Dnes / S novými VTE / Vedle sebe na stejném stanovišti, bez změny 
 
 ### Rozpoznatelné okolí špendlíku (15. 11. 2026)
 Ortofoto ČR ČÚZK CC BY 4.0 nahrazuje přiblížené mapové značky. Tři navazující prstence textur 0–1 / 1–8 / 8–dosah km se načítají postupně. Ověřena oficiální REST metadata EPSG:3857, 256px mřížka; skutečná dlaždice 12/1384/2216: HTTP 200, image/jpeg, 27497 B, CORS pro http://127.0.0.1:8000. Lokální modul HTTP 200. Automatické testy: 59/59, včetně georeference, navázání prstenců, importu/rozměrů a zachování panoramatu. npm run build úspěšně; katalog ČSVE vyloučen. Vizuální WebGL ověření na obrazovce nebylo provedeno; letecká textura nedoplňuje prostorovou vegetaci/budovy. Veřejně nenasazeno.
+
+
+### Libovolný špendlík (15. 11. 2026)
+Ortofoto se načítá nezávisle na běžném mapovém stylu. Přesunout špendlík rovnou aktivuje nový výběr. npm test: 61/61, včetně tří různých souřadnic pro textury a opakovaného načtení panoramatu, které odstraní předchozí turbíny a přepočítá kandidáty. npm run build: 5,31 MiB, katalog vyloučen. Vizuální WebGL ověření nebylo dostupné; bez veřejného nasazení.
