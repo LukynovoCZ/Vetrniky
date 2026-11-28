@@ -80,3 +80,9 @@ Ortofoto i všechny tři úrovně detailu jsou společné pro libovolný špendl
 
 ### Oprava náhradní mapy při přesunu
 Ortofoto se nově získává přímo přes obrazový export REST ČÚZK v EPSG:3857. Každý čtvercový výřez má vlastní přesný Mercator rozsah a canvas texturu; pro ortofoto se nezakládají pomocné WebGL mapy. Náhradní běžná mapa zůstává při chybě dostupná, ale důvod chyby ortofota je viditelný v panelu i ve zprávě výhledu. Přímý export byl ověřen pro souřadnice ze snímku uživatele 15.11439 E, 49.66159 N.
+
+
+### Stylizovaná 3D krajina
+V panelu Grafika krajiny lze přepnout letecké snímky na stylizovanou 3D krajinu. Režim se sdílí přes graphics=illustrated; zachovává stanoviště, výšku očí, rozměry VTE a směr kamery. Barevně zjednodušené mapy doplňují 3D půdorysy budov a ilustrační stromy v lesích z OpenStreetMap / Overpass API (ODbL). Kontext se dotazuje do přibližně 2 km a je omezen na 2000 obrysů, 1500 budov a 5000 stromů. Použity jsou uzavřené ways; multipolygony a jejich vnitřní otvory zatím nejsou importovány. Výška OSM height v metrech má přednost; podlaží × 3 m a výchozích 8 m jsou viditelně přiznané odhady, nikoliv ověřené rozměry. Stromy 10–35 m podle nastavení jsou ilustrační, jejich jednotlivé polohy nejsou inventarizací. Výsledky viditelnosti se nadále počítají jen z terénu; 3D objekty mohou vizuálně zakrýt turbínu, seznam není posouzením zakrytí stromy nebo budovami. Při chybě kontextu zůstane terén a zobrazí se zpráva. Nejde o fotorealistickou krajinu ani odborné posouzení.
+
+Při nedostupném Overpass slouží jako záloha budovy a lesy z právě načtených vektorových dlaždic OpenFreeMap v okolí do 2 km. Jejich výšky jsou vždy označeny jako generalizované/odhadované; dlaždicové ořezy a neúplnost mohou ovlivnit geometrii. Vnitřní otvory dlaždicových polygonů se zachovávají.

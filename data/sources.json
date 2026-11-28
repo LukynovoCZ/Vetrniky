@@ -135,6 +135,15 @@
       "checkedAt": "2026-11-15",
       "note": "Online rastrové dlaždice EPSG:3857. Ověřena metadata mřížky a HTTP 200 image/jpeg s CORS pro lokální náhled. Datum snímkování se liší podle území. Pouze textura skutečného terénu; žádná odvozená výška budov nebo stromů. Přizpůsobeno pro 3D promítnutí. Přímý obrazový export EPSG:3857 nahradil pomocnou WebGL mapu; pro 15.11439 E, 49.66159 N ověřeny 3 JPEG 2048×2048 (40/8/1 km), HTTP 200 a CORS.",
       "exportUrl": "https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/export"
+    },
+    {
+      "id": "osm-stylized-context",
+      "name": "OpenStreetMap – stylizované okolí špendlíku",
+      "url": "https://www.openstreetmap.org/copyright",
+      "serviceUrl": "https://overpass-api.de/api/interpreter",
+      "license": "ODbL 1.0",
+      "checkedAt": "2026-11-15",
+      "note": "Uzavřené půdorysy budov a lesů do přibližně 2 km; odhadované výšky a jednotlivé stromy jsou ilustrace. Živá kontrola primárního Overpass endpointu HTTP 406; záložní kumi timeout. Implementována záloha z existujících vektorových dlaždic OpenFreeMap (building/landcover). Tyto výšky se vždy označují jako generalizované/odhadované. Nejde o úplnou evidenci ani podklad odborného výpočtu zakrytí."
     }
   ]
 }
